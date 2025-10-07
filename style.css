@@ -1,0 +1,68 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffdde1, #f8e5d9); /* Warna latar belakang */
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Untuk menyembunyikan confetti yang keluar dari layar */
+}
+
+.birthday-card {
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.text h1 {
+    color: #e91e63; /* Warna teks utama */
+    font-size: 3em;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite; /* Animasi judul */
+}
+
+.text p {
+    color: #f06292;
+    font-size: 1.2em;
+}
+
+/* Animasi Confetti */
+.confetti {
+    position: absolute;
+    background-color: #f06292; /* Warna confetti */
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: fall 3s linear infinite; /* Animasi confetti jatuh */
+    animation-delay: var(--delay); /* Menentukan penundaan untuk setiap confetti */
+}
+
+/* Aturan animasi untuk confetti */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mengatur posisi dan penundaan untuk setiap confetti */
+.confetti:nth-child(2) { background-color: #ffb6c1; --delay: 0.3s; }
+.confetti:nth-child(3) { background-color: #ffd700; --delay: 0.6s; }
+.confetti:nth-child(4) { background-color: #dda0dd; --delay: 0.9s; }
+.confetti:nth-child(5) { background-color: #87ceeb; --delay: 1.2s; }
+.confetti:nth-child(6) { background-color: #98fb98; --delay: 1.5s; }
+
+/* Aturan animasi untuk judul */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
